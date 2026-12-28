@@ -12,6 +12,6 @@
   },
   "dependencies": {
     "@lambdatest/node-rest-client": "^2.0.2",
-    "nightwatch": "^3.14.0"
+    "nightwatch": "^3.16.0"
   }
 }
