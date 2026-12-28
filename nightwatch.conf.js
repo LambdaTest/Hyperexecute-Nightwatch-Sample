@@ -33,7 +33,7 @@ module.exports = {
   test_settings: {
     default: {
       disable_error_log: false,
-      launch_url: 'https://lambdatest.github.io/sample-todo-app',
+      launch_url: 'https://www.testmuai.com/selenium-playground/todo-app/',
       request_timeout_options: {
         timeout: 1000000
       },

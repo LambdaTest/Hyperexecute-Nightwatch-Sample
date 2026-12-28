@@ -13,93 +13,93 @@ module.exports = {
     
     client
     
-      .url("https://lambdatest.github.io/sample-todo-app/")
+      .url("https://www.testmuai.com/selenium-playground/todo-app/")
       .waitForElementPresent("body", 1000)
-      .click("body > div > div > div > ul > li:nth-child(1) > input")
-      .click("body > div > div > div > ul > li:nth-child(2) > input")
-      .click("body > div > div > div > ul > li:nth-child(3) > input")
-      .click("body > div > div > div > ul > li:nth-child(4) > input")
-      .click("body > div > div > div > ul > li:nth-child(5) > input")
+      .click("li.todo-item:nth-child(1) > input")
+      .click("li.todo-item:nth-child(2) > input")
+      .click("li.todo-item:nth-child(3) > input")
+      .click("li.todo-item:nth-child(4) > input")
+      .click("li.todo-item:nth-child(5) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(6) > input")
+      .click("li.todo-item:nth-child(6) > input")
 
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(7) > input")
+      .click("li.todo-item:nth-child(7) > input")
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(8) > input")
+      .click("li.todo-item:nth-child(8) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(9) > input")
+      .click("li.todo-item:nth-child(9) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(10) > input")
+      .click("li.todo-item:nth-child(10) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(11) > input")
+      .click("li.todo-item:nth-child(11) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(12) > input")
+      .click("li.todo-item:nth-child(12) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(13) > input")
+      .click("li.todo-item:nth-child(13) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(14) > input")
+      .click("li.todo-item:nth-child(14) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(15) > input")
+      .click("li.todo-item:nth-child(15) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(16) > input")
+      .click("li.todo-item:nth-child(16) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(17) > input")
+      .click("li.todo-item:nth-child(17) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(18) > input")
+      .click("li.todo-item:nth-child(18) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(19) > input")
+      .click("li.todo-item:nth-child(19) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(20) > input")
+      .click("li.todo-item:nth-child(20) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(21) > input")
+      .click("li.todo-item:nth-child(21) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(22) > input")
+      .click("li.todo-item:nth-child(22) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(23) > input")
+      .click("li.todo-item:nth-child(23) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(24) > input")
+      .click("li.todo-item:nth-child(24) > input")
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(25) > input")
+      .click("li.todo-item:nth-child(25) > input")
 
 
       .pause(1000)
