@@ -5,6 +5,10 @@ testSuiteStep: 90
 
 runson: linux
 
+runtime:
+  - language: node
+    version: "24"
+
 retryOnFailure: true
 
 maxRetries: 1
