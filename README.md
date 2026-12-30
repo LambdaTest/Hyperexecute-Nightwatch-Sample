@@ -17,7 +17,7 @@ With TestMu AI (Formerly LambdaTest), you can run Nightwatch tests using HyperEx
 
 ### Prerequisites
 
-- Node.js and npm (latest stable)
+- Node.js 22.12 or later, and npm
 - A [TestMu AI](https://www.testmuai.com/) account with your username and access key
 - [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) binary for your OS
 

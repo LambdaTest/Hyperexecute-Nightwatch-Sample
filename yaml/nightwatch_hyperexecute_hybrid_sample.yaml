@@ -14,8 +14,8 @@ matrix:
 runson: ${matrix.os}
 
 runtime:
-  - language: node
-    version: "24"
+  language: node
+  version: "24"
 
 cacheKey: '{{ checksum "package-lock.json" }}'
 cacheDirectories:

@@ -6,8 +6,8 @@ retryOnFailure: true
 runson: win
 
 runtime:
-  - language: node
-    version: "24"
+  language: node
+  version: "24"
 
 maxRetries: 2
 concurrency: 3

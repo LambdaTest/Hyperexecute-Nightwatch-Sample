@@ -14,8 +14,20 @@ module.exports = {
     client
     
       .url("https://www.testmuai.com/selenium-playground/todo-app/")
-      .waitForElementPresent("body", 1000)
-      .click("li.todo-item:nth-child(1) > input")
+      .waitForElementVisible("li.todo-item:nth-child(1) > input", 10000)
+      // The page is server-rendered, so it is visible before it reacts to clicks. The counter
+      // only changes once the app is ready, so click the first item until it does.
+      .waitUntil(async function() {
+        return await client.execute(function() {
+          var counted = function() {
+            return document.querySelector("header h2 + p").textContent.indexOf("4 of 5") !== -1;
+          };
+          if (!counted()) {
+            document.querySelector("li.todo-item:nth-child(1) > input").click();
+          }
+          return counted();
+        });
+      }, 20000, 500, "ToDo app did not become interactive")
       .click("li.todo-item:nth-child(2) > input")
       .click("li.todo-item:nth-child(3) > input")
       .click("li.todo-item:nth-child(4) > input")
@@ -23,6 +35,7 @@ module.exports = {
 
       .setValue("#sampletodotext", "Hypertest LambdaTest")
       .click("#addbutton")
+      .assert.textContains("li.todo-item:nth-child(6) > span", "Hypertest LambdaTest")
       .click("li.todo-item:nth-child(6) > input")
 
 
@@ -102,7 +115,9 @@ module.exports = {
       .click("li.todo-item:nth-child(25) > input")
 
 
-      .pause(1000)
+      // 5 original items and 20 new ones; the counter becomes this message once all are checked
+      .assert.elementsCount("li.todo-item", 25)
+      .assert.textContains("header h2 + p", "All tasks completed")
     
       .end();
   },

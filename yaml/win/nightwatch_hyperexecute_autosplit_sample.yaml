@@ -6,8 +6,8 @@ testSuiteStep: 90
 runson: win
 
 runtime:
-  - language: node
-    version: "24"
+  language: node
+  version: "24"
 
 autosplit: true
 retryOnFailure: true

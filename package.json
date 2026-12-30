@@ -10,6 +10,9 @@
     "test:edge": "nightwatch -e edge tests",
     "list-envs": "node -e \"const c = require('./nightwatch.conf.js'); console.log(Object.keys(c.test_settings).filter(k => ['chrome','firefox','edge','safari'].includes(k)).join('\\n'))\""
   },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "dependencies": {
     "@lambdatest/node-rest-client": "^2.0.2",
     "nightwatch": "^3.16.0"
