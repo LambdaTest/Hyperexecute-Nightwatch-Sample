@@ -8,7 +8,7 @@
     "test:chrome": "nightwatch -e chrome tests",
     "test:firefox": "nightwatch -e firefox tests",
     "test:edge": "nightwatch -e edge tests",
-    "list-envs": "node -e \"const c = require('./nightwatch.conf.js'); console.log(Object.keys(c.test_settings).filter(k => ['chrome','firefox','edge','safari'].includes(k)).join('\\n'))\""
+    "list-envs": "node scripts/list-envs.js chrome firefox edge safari"
   },
   "engines": {
     "node": ">=22.12.0"
