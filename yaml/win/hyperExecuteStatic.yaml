@@ -4,6 +4,11 @@ testSuiteTimeout: 90
 testSuiteStep: 90
 retryOnFailure: true
 runson: win
+
+runtime:
+  language: node
+  version: "24"
+
 maxRetries: 2
 concurrency: 3
 autosplit: true
@@ -17,7 +22,7 @@ cacheDirectories:
 testDiscovery:
   type: raw
   mode: static
-  command: node -e "const c = require('./nightwatch.conf.js'); console.log(Object.keys(c.test_settings).filter(k => ['chrome','firefox','edge'].includes(k)).join('\n'))"
+  command: node scripts/list-envs.js chrome firefox edge
 
 testRunnerCommand: ./node_modules/.bin/nightwatch -e $test
 
@@ -26,8 +31,4 @@ uploadArtefacts:
     path: 
       - reports/
   
-env:
-  LT_ACCESS_KEY: ${{.secrets.LT_ACCESS_KEY}}
-  LT_USERNAME: LT_USERNAME
-
 jobLabel: [selenium-Nightwatch, win, autosplit, static-discovery]

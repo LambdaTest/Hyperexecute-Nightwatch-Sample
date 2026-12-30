@@ -33,7 +33,7 @@ module.exports = {
   test_settings: {
     default: {
       disable_error_log: false,
-      launch_url: 'https://lambdatest.github.io/sample-todo-app',
+      launch_url: 'https://www.testmuai.com/selenium-playground/todo-app/',
       request_timeout_options: {
         timeout: 1000000
       },
@@ -66,7 +66,9 @@ module.exports = {
 
       webdriver: {
         timeout_options: {
-          timeout: 100000,
+          // Mac sessions can take over 100 seconds to start. Giving up earlier leaves a cancelled
+          // session behind, which makes HyperExecute cancel the job.
+          timeout: 300000,
           retry_attempts: 3
         },
         ssl: true,

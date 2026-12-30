@@ -9,102 +9,47 @@ var lambdaAutomationClient = lambdaRestClient.AutomationClient(
 );
 module.exports = {
   "@tags": ["test"],
-  Google: function(client) {
-    
-    client
-    
-      .url("https://lambdatest.github.io/sample-todo-app/")
-      .waitForElementPresent("body", 1000)
-      .click("body > div > div > div > ul > li:nth-child(1) > input")
-      .click("body > div > div > div > ul > li:nth-child(2) > input")
-      .click("body > div > div > div > ul > li:nth-child(3) > input")
-      .click("body > div > div > div > ul > li:nth-child(4) > input")
-      .click("body > div > div > div > ul > li:nth-child(5) > input")
+  Google: async function(client) {
+    await client
+      .url("https://www.testmuai.com/selenium-playground/todo-app/")
+      .waitForElementVisible("li.todo-item:nth-child(1) > input", 10000);
 
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(6) > input")
+    // The page is server-rendered, so it is visible before it reacts to clicks. The counter
+    // only changes once the app is ready, so click the first item until it does.
+    // Keep this test async: otherwise execute() does not return the script's result here.
+    await client.waitUntil(async function() {
+      const ready = await client.execute(function() {
+        var counted = function() {
+          return document.querySelector("header h2 + p").textContent.indexOf("4 of 5") !== -1;
+        };
+        if (!counted()) {
+          document.querySelector("li.todo-item:nth-child(1) > input").click();
+        }
+        return counted();
+      });
+      return ready === true;
+    }, 20000, 500, "ToDo app did not become interactive");
 
+    // Check the counter after every step, so a lost click is reported where it happens
+    for (let n = 2; n <= 5; n++) {
+      await client
+        .click(`li.todo-item:nth-child(${n}) > input`)
+        .assert.textContains("header h2 + p", n < 5 ? `${5 - n} of 5 tasks remaining` : "All tasks completed");
+    }
 
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(7) > input")
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(8) > input")
+    // Add 20 items and check each one
+    for (let n = 6; n <= 25; n++) {
+      await client
+        .setValue("#sampletodotext", "Hypertest LambdaTest")
+        .click("#addbutton")
+        .assert.textContains(`li.todo-item:nth-child(${n}) > span`, "Hypertest LambdaTest")
+        .assert.textContains("header h2 + p", `1 of ${n} tasks remaining`)
+        .click(`li.todo-item:nth-child(${n}) > input`)
+        .assert.textContains("header h2 + p", "All tasks completed");
+    }
 
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(9) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(10) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(11) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(12) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(13) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(14) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(15) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(16) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(17) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(18) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(19) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(20) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(21) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(22) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(23) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(24) > input")
-
-      .setValue("#sampletodotext", "Hypertest LambdaTest")
-      .click("#addbutton")
-      .click("body > div > div > div > ul > li:nth-child(25) > input")
-
-
-      .pause(1000)
-    
-      .end();
+    await client.assert.elementsCount("li.todo-item", 25);
+    await client.end();
   },
   after: function(browser) {
     console.log("Closing down...");

@@ -8,10 +8,19 @@
     "test:chrome": "nightwatch -e chrome tests",
     "test:firefox": "nightwatch -e firefox tests",
     "test:edge": "nightwatch -e edge tests",
-    "list-envs": "node -e \"const c = require('./nightwatch.conf.js'); console.log(Object.keys(c.test_settings).filter(k => ['chrome','firefox','edge','safari'].includes(k)).join('\\n'))\""
+    "list-envs": "node scripts/list-envs.js chrome firefox edge safari"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   },
   "dependencies": {
     "@lambdatest/node-rest-client": "^2.0.2",
-    "nightwatch": "^3.14.0"
+    "nightwatch": "^3.16.0"
+  },
+  "overrides": {
+    "parse5": "^8.1.1",
+    "semver": "^7.8.6",
+    "serialize-javascript": "^7.1.3",
+    "uuid": "^11.1.1"
   }
 }

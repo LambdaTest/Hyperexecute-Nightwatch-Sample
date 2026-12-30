@@ -13,6 +13,10 @@ matrix:
 
 runson: ${matrix.os}
 
+runtime:
+  language: node
+  version: "24"
+
 cacheKey: '{{ checksum "package-lock.json" }}'
 cacheDirectories:
   - node_modules
@@ -35,7 +39,7 @@ partialReports:
 testDiscovery:
   type: raw
   mode: remote
-  command: node -e "const c = require('./nightwatch.conf.js'); console.log(Object.keys(c.test_settings).filter(k => ['chrome','firefox','edge'].includes(k)).join('\n'))"
+  command: node scripts/list-envs.js chrome firefox edge
 
 testRunnerCommand: ./node_modules/.bin/nightwatch -e $test
 
