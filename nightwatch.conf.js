@@ -66,7 +66,9 @@ module.exports = {
 
       webdriver: {
         timeout_options: {
-          timeout: 100000,
+          // Mac sessions can take over 100 seconds to start. Giving up earlier leaves a cancelled
+          // session behind, which makes HyperExecute cancel the job.
+          timeout: 300000,
           retry_attempts: 3
         },
         ssl: true,
